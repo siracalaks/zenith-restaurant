@@ -1,0 +1,7 @@
+{
+  "id": "private",
+  "fps": 15,
+  "frames": 91,
+  "dir": "/sequences/restaurant/private",
+  "pattern": "frame_%04d.webp"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "exterior",
+  "fps": 15,
+  "frames": 91,
+  "dir": "/sequences/restaurant/exterior",
+  "pattern": "frame_%04d.webp"
+}

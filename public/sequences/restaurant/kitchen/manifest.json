@@ -1,0 +1,7 @@
+{
+  "id": "kitchen",
+  "fps": 15,
+  "frames": 91,
+  "dir": "/sequences/restaurant/kitchen",
+  "pattern": "frame_%04d.webp"
+}
