@@ -1,65 +1,191 @@
-import Image from "next/image";
+import { scenes } from "@/lib/scenes";
+import SequenceScene from "@/components/SequenceScene";
+import MenuSection from "@/components/MenuSection";
+import ChefSection from "@/components/ChefSection";
+import ReservationForm from "@/components/ReservationForm";
 
-export default function Home() {
+const accent = "var(--accent, #c9a468)";
+const text = "var(--text, #f0ebe0)";
+const border = "var(--border, rgba(255,255,255,0.08))";
+const borderGold = "var(--border-gold, rgba(201,164,104,0.25))";
+
+function Nav() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <nav
+      style={{
+        position: "fixed",
+        top: 0,
+        right: 0,
+        zIndex: 50,
+        padding: "1.5rem 2rem",
+        display: "flex",
+        gap: "2rem",
+      }}
+    >
+      {["Menü", "Chef", "Reservierung"].map((item) => (
+        <a
+          key={item}
+          href={`#${item.toLowerCase()}`}
+          style={{
+            color: accent,
+            fontSize: "0.68rem",
+            letterSpacing: "0.2em",
+            textTransform: "uppercase",
+            textDecoration: "none",
+            opacity: 0.85,
+          }}
+        >
+          {item}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function HeroOverlay() {
+  return (
+    <div
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        zIndex: 5,
+        width: "100%",
+        height: "100vh",
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        justifyContent: "center",
+        pointerEvents: "none",
+      }}
+    >
+      <p
+        style={{
+          fontFamily: "'Playfair Display', serif",
+          fontSize: "clamp(4rem, 12vw, 10rem)",
+          fontWeight: 300,
+          color: text,
+          letterSpacing: "0.05em",
+          lineHeight: 1,
+        }}
+      >
+        Zenith
+      </p>
+      <p
+        style={{
+          fontFamily: "'Playfair Display', serif",
+          fontStyle: "italic",
+          color: accent,
+          fontSize: "clamp(0.9rem, 2vw, 1.25rem)",
+          marginTop: "1rem",
+          letterSpacing: "0.08em",
+        }}
+      >
+        Wo Geschmack auf Kunst trifft.
+      </p>
+      <div
+        style={{
+          position: "absolute",
+          bottom: "2rem",
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          gap: "0.5rem",
+        }}
+      >
+        <span style={{ color: accent, fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase" }}>
+          Scrollen
+        </span>
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none">
+          <path d="M8 0v20M1 13l7 7 7-7" stroke="#c9a468" strokeWidth="1" strokeOpacity="0.7" />
+        </svg>
+      </div>
     </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer
+      style={{
+        background: "#030201",
+        borderTop: `1px solid ${borderGold}`,
+        padding: "3rem 2rem",
+        textAlign: "center",
+      }}
+    >
+      <p
+        style={{
+          fontFamily: "'Playfair Display', serif",
+          fontStyle: "italic",
+          fontSize: "1.5rem",
+          color: accent,
+          marginBottom: "1.5rem",
+        }}
+      >
+        Zenith
+      </p>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "3rem",
+          flexWrap: "wrap",
+          marginBottom: "2rem",
+        }}
+      >
+        <div>
+          <p style={{ color: text, fontSize: "0.8rem", lineHeight: 2 }}>Friedrichstraße 42</p>
+          <p style={{ color: text, fontSize: "0.8rem", lineHeight: 2 }}>10117 Berlin</p>
+          <p style={{ color: text, fontSize: "0.8rem", lineHeight: 2 }}>+49 30 1234567</p>
+          <p style={{ color: text, fontSize: "0.8rem", lineHeight: 2 }}>reservierung@zenith-berlin.de</p>
+        </div>
+        <div>
+          <p style={{ color: accent, fontSize: "0.8rem", lineHeight: 2 }}>Di–So · 18:00–23:00</p>
+          <p style={{ color: "rgba(240,235,224,0.4)", fontSize: "0.8rem", lineHeight: 2 }}>Montag geschlossen</p>
+          <p style={{ color: accent, fontSize: "0.9rem", marginTop: "0.5rem" }}>✦ Michelin</p>
+        </div>
+      </div>
+      <div
+        style={{
+          borderTop: `1px solid ${border}`,
+          paddingTop: "1.5rem",
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "center",
+          maxWidth: "600px",
+          margin: "0 auto",
+        }}
+      >
+        <p style={{ color: "rgba(240,235,224,0.2)", fontSize: "0.65rem" }}>
+          © 2024 Zenith Restaurant GmbH
+        </p>
+        <div style={{ display: "flex", gap: "1.5rem" }}>
+          <a href="/impressum" style={{ color: accent, fontSize: "0.65rem", textDecoration: "none" }}>Impressum</a>
+          <a href="/datenschutz" style={{ color: accent, fontSize: "0.65rem", textDecoration: "none" }}>Datenschutz</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
+
+export default function Page() {
+  const firstScene = scenes[0];
+
+  return (
+    <main>
+      <Nav />
+      {firstScene.type === "sequence" && <HeroOverlay />}
+
+      {scenes.map((scene) => {
+        if (scene.type === "sequence") return <SequenceScene key={scene.id} scene={scene} />;
+        if (scene.id === "menu") return <MenuSection key="menu" />;
+        if (scene.id === "chef") return <ChefSection key="chef" />;
+        if (scene.id === "reservation") return <ReservationForm key="reservation" />;
+        return null;
+      })}
+
+      <Footer />
+    </main>
   );
 }
